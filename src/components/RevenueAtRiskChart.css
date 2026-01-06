@@ -1,0 +1,224 @@
+.revenue-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.chart-empty svg {
+    width: 48px;
+    height: 48px;
+    color: var(--success);
+    opacity: 0.5;
+    margin-bottom: var(--space-sm);
+}
+
+.chart-legend {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot.critical {
+    background: var(--danger);
+}
+
+.legend-dot.high {
+    background: var(--warning);
+}
+
+.legend-dot.medium {
+    background: var(--info);
+}
+
+.legend-dot.low {
+    background: var(--accent-primary);
+}
+
+.chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 60px;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.bar-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.bar-client {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-details {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-container {
+    height: 32px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: var(--space-xs);
+    min-width: 70px;
+    position: relative;
+    overflow: hidden;
+    transition: width 0.8s var(--ease-smooth);
+}
+
+.bar-fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+    animation: shimmer 2s infinite;
+}
+
+.bar-fill.high::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    animation: pulse 2s var(--ease-smooth) infinite;
+}
+
+.bar-value {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.bar-badge {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border-radius: var(--radius-full);
+    text-align: center;
+}
+
+.bar-badge.critical {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.bar-badge.high {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.bar-badge.medium {
+    background: var(--info-soft);
+    color: var(--info);
+}
+
+.bar-badge.low {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--accent-primary);
+}
+
+.chart-footer {
+    text-align: center;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.more-items {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Hover effects */
+.bar-row:hover .bar-fill {
+    filter: brightness(1.1);
+}
+
+.bar-row:hover .bar-client {
+    color: var(--accent-primary);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+    }
+
+    .bar-label {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bar-badge {
+        position: absolute;
+        right: var(--space-sm);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .bar-container {
+        position: relative;
+    }
+}
